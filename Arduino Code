@@ -1,0 +1,33 @@
+#include <ESP8266WiFi.h>
+
+#define RAIN_SENSOR D5
+#define LED D6
+#define BUZZER D7
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(RAIN_SENSOR, INPUT);
+  pinMode(LED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+
+  Serial.println("Rain Detection System Started");
+}
+
+void loop() {
+  int rainStatus = digitalRead(RAIN_SENSOR);
+
+  if (rainStatus == LOW) {
+    Serial.println("Rain Detected 🌧️");
+
+    digitalWrite(LED, HIGH);
+    digitalWrite(BUZZER, HIGH);
+  } else {
+    Serial.println("No Rain");
+
+    digitalWrite(LED, LOW);
+    digitalWrite(BUZZER, LOW);
+  }
+
+  delay(1000);
+}
